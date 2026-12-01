@@ -29,6 +29,11 @@
         About Us
       </a>
 
+      <a
+        href="{{ url_for('bookshop') }}"
+        {% if request.endpoint == 'bookshop' %}aria-current="page"{% endif %}
+        >Bookshop</a>
+
      <a
       href="{{ url_for('devotion') }}"
       class="{% if active == 'devotion' %}active{% endif %}"

@@ -1,165 +1,89 @@
 {% extends "base.html" %}
 {% block title %}Join Us — Silent SoulConnect Ministry{% endblock %}
 {% block body_class %}join-page-body{% endblock %}
-
 {% block content %}
-
-<section class="join-hero"
-  aria-label="Join Silent SoulConnect Ministry"
-  style="background:
-    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
-    url('{{ url_for('static', filename='img/hero_joinus.jpg') }}') center/cover no-repeat;">
-
-  <div class="join-hero-inner">
-
-    <h1>Join the Mission</h1>
-    <p>You are not here by accident. There is a place for you.</p>
-  </div>
-</section>
-
-{% if request.args.get("ok") %}
-  <div class="container" style="margin-top:20px;">
-    <div class="card" role="status" aria-live="polite" style="text-align:center; padding:20px; border-left:5px solid var(--primary);">
-      <h3><span aria-hidden="true">🙏</span> Thank You</h3>
-      <p>Your message has been received. We will connect with you soon.</p>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sscm-accessible-pages.css') }}">
+<div class="sscm-pages">
+  <header class="sp-hero" style="--hero: url('{{ url_for('static', filename='img/hero_joinus.jpg') }}')">
+    <div class="sp-hero-panel">
+      <h1>Join the Mission</h1>
+      <p>Help make Bible study, prayer, and encouragement accessible to Deaf and hard-of-hearing people.</p>
+      <a class="sp-button" href="#join-form">Go to the Join Us form</a>
     </div>
-  </div>
-{% endif %}
+  </header>
 
-<section class="container join-page" aria-label="Join Silent SoulConnect Ministry details">
-
-  <div class="join-card join-intro">
-    <h2>Our Purpose</h2>
-    <p>
-      Silent SoulConnect exists to share accessible, plain-language Gospel truth
-      so the Deaf and hard-of-hearing can grow in faith without confusion.
-    </p>
-
-    <div class="join-focus-grid">
-      <div class="join-focus-card">
-        <h3><span aria-hidden="true">🔇</span> The Silent Focus</h3>
-        <p>
-          We serve those who communicate through sign, sight, and stillness.
-          We remove barriers of sound and make space for the beauty of God’s Word.
-        </p>
-        <small>“The ears of the deaf shall be unstopped.” — Isaiah 35:5</small>
-      </div>
-
-      <div class="join-focus-card">
-        <h3><span aria-hidden="true">🤝</span> The SoulConnect Focus</h3>
-        <p>
-          Ministry is not only information. It is connection.
-          We help isolated hearts reconnect with faith, hope, and the Body of Christ.
-        </p>
-        <small>“Being knit together in love...” — Colossians 2:2</small>
-      </div>
+  <div class="sp-wrap">
+    {% if request.method == 'GET' and request.args.get('ok') == '1' %}
+    <div class="sp-notice" role="status">
+      <h2>Thank you for reaching out</h2>
+      <p>We received your message. We’ll use the contact details you shared to follow up.</p>
     </div>
-  </div>
+    {% endif %}
 
-  <div class="join-card">
-    <h2>Your Place in the Mission</h2>
-    <p class="join-subtitle">Everyone has a role. No role is too small.</p>
-
-    <div class="join-role-grid">
-      <div class="join-role">
-        <span aria-hidden="true">🤟</span>
-        <h3>Language</h3>
-        <p>Plain English, ASL support, interpretation, and accessibility.</p>
+    <section class="sp-section" aria-labelledby="ways-to-serve">
+      <h2 id="ways-to-serve">Ways to serve</h2>
+      <div class="sp-grid">
+        <article class="sp-card"><h3>Language access</h3><p>Help with plain English, sign language support, or interpretation.</p></article>
+        <article class="sp-card"><h3>Prayer and Bible study</h3><p>Pray with others, share encouragement, or prepare study materials.</p></article>
+        <article class="sp-card"><h3>Digital support</h3><p>Help create graphics, add captions, or share ministry resources online.</p></article>
       </div>
+    </section>
 
-      <div class="join-role">
-        <span aria-hidden="true">🙏</span>
-        <h3>Prayer</h3>
-        <p>Intercession, encouragement, and spiritual support.</p>
-      </div>
+    <section class="sp-section sp-form-panel" aria-labelledby="join-form">
+      <h2 id="join-form" tabindex="-1">Tell us how you’d like to connect</h2>
+      <p>You can volunteer or simply ask about the ministry. Only your name and contact details are required.</p>
 
-      <div class="join-role">
-        <span aria-hidden="true">💻</span>
-        <h3>Digital</h3>
-        <p>Media, captions, graphics, posting, and online support.</p>
-      </div>
-    </div>
+      {% if form_error is defined and form_error %}
+      <p class="sp-notice" role="alert">{{ form_error }}</p>
+      {% endif %}
+
+      <form method="post" class="sp-form" aria-labelledby="join-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label for="join-name">Your name (required)</label>
+        <input id="join-name" name="name" autocomplete="name" required value="{{ request.form.get('name', '') }}">
+
+        <label for="join-contact">Email or WhatsApp number (required)</label>
+        <p id="join-contact-help" class="sp-help">For WhatsApp, include your country code.</p>
+        <input id="join-contact" name="contact" aria-describedby="join-contact-help" required value="{{ request.form.get('contact', '') }}">
+
+        {% set service_options = [
+          ('General', 'General support or help choosing'),
+          ('Accessibility', 'Plain English and accessibility'),
+          ('Prayer', 'Prayer support'),
+          ('Study', 'Bible study preparation'),
+          ('Media', 'Media and captions'),
+          ('Translator', 'Translation and interpretation')
+        ] %}
+        <label for="join-skills">Area of interest (optional)</label>
+        <select id="join-skills" name="skills">
+          {% for value, label in service_options %}
+          <option value="{{ value }}"{% if request.form.get('skills', 'General') == value %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+
+        <fieldset>
+          <legend>Communication preferences (optional)</legend>
+          <p class="sp-help">Choose any that work for you.</p>
+          {% for name, label in [('asl', 'Sign language'), ('text', 'Text or WhatsApp'), ('plain', 'Plain English')] %}
+          <label class="sp-check">
+            <input type="checkbox" name="{{ name }}"{% if name in request.form %} checked{% endif %}>
+            {{ label }}
+          </label>
+          {% endfor %}
+        </fieldset>
+
+        <label for="join-availability">When are you available? (optional)</label>
+        <p id="join-time-help" class="sp-help">For example, Saturdays or one hour a week.</p>
+        <input id="join-availability" name="availability" aria-describedby="join-time-help" value="{{ request.form.get('availability', '') }}">
+
+        <label for="join-notes">What would you like us to know? (optional)</label>
+        <textarea id="join-notes" name="notes" rows="4">{{ request.form.get('notes', '') }}</textarea>
+
+        <button class="sp-button" type="submit">Send my message</button>
+      </form>
+    </section>
   </div>
-
-  <div class="join-card join-encourage">
-    <h2>You Don’t Need to Be Perfect</h2>
-    <p>
-      You don’t need all the answers. You don’t need special training.
-      You only need a willing heart.
-    </p>
-    <strong>God uses what you already have.</strong>
-  </div>
-
-  <div class="join-card join-form-card">
-    <h2>Step Into Purpose</h2>
-    <p class="join-subtitle">Tell us how you would like to serve or connect.</p>
-
-    <form method="post" class="join-form" aria-label="Join Silent SoulConnect Ministry form">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-
-      <label for="name">Your Name*</label>
-      <input id="name" name="name" type="text" required>
-
-      <label for="contact">Contact — WhatsApp or Email*</label>
-      <input id="contact" name="contact" type="text" required>
-
-      <label for="skills">Area of Service</label>
-      <select id="skills" name="skills">
-        <option value="Accessibility">Plain English Accessibility</option>
-        <option value="Prayer">Prayer Support</option>
-        <option value="Study">Bible Study Prep</option>
-        <option value="Media">Media & Captions</option>
-        <option value="Translator">Translation & Interpretation</option>
-        <option value="General">General Support</option>
-      </select>
-
-      <div class="join-checks">
-        <p><span aria-hidden="true">🤟</span> Communication Preference</p>
-
-        <label>
-          <input type="checkbox" name="asl">
-          Sign Language
-        </label>
-
-        <label>
-          <input type="checkbox" name="text">
-          Text / WhatsApp
-        </label>
-
-        <label>
-          <input type="checkbox" name="plain">
-          Plain English
-        </label>
-      </div>
-
-      <label for="availability">Availability</label>
-      <input id="availability" name="availability" type="text" placeholder="Example: 1 hour weekly">
-
-      <label for="notes">Your Heart for this Ministry</label>
-      <textarea id="notes" name="notes" rows="4" placeholder="Briefly share why you want to serve or connect."></textarea>
-
-      <button
-        class="btn btn-primary join-submit"
-        type="submit"
-        aria-label="Submit join ministry form">
-        Step Into Purpose <span aria-hidden="true">🕊️</span>
-      </button>
-    </form>
-  </div>
-
-</section>
-
-<section class="join-closing" aria-label="Closing encouragement">
-  <h2>You Belong in This Mission</h2>
-  <p>
-    God can use your hands, your heart, your story, and your gifts.
-  </p>
-
-  <a href="{{ url_for('prayer') }}" class="btn btn-primary">
-    Step Into Purpose 🤟
-  </a>
-</section>
-
+</div>
 {% include "components/prayer_invite.html" %}
-
 {% endblock %}

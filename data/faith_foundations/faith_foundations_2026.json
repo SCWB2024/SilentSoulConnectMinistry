@@ -159,5 +159,140 @@
     "Prayer",
     "Faith Foundations"
   ]
+},
+  {
+  "id": "FF005",
+  "title": "Who Sets the Standard?",
+  "slug": "who-sets-the-standard",
+  "publish_date": "2026-10-09",
+  "pillar": "Faith Foundations",
+  "category": "Christian Living",
+  "status": "published",
+  "image": "img/blog/uploads/faith_foundation/ff001-trust-bible.jpg",
+  "cover_image": "img/blog/uploads/faith_foundation/faith-foundation-hero.jpg",
+
+  "excerpt": "When everyone accepts something as normal, does that make it right? Discover how God's Word helps us choose wisely.",
+
+  "question": "Who determines what is right — God, society, or the people around us?",
+
+  "why_it_matters": "Every day, we face pressure to follow popular opinions, traditions, and changing social standards. Some are helpful, while others may conflict with Scripture. Christians need wisdom to recognize the difference without becoming judgmental toward others.",
+
+  "truth_simple": "God's Word provides a foundation for Christian faith and conduct. Romans 12:2 teaches believers not to follow every pattern of the world but to allow God to renew their minds. Following Christ means learning what Scripture teaches and applying it with love, humility, and wisdom.",
+
+  "scripture": {
+    "verse_ref": "Romans 12:2",
+    "verse_text": "And do not be conformed to this world, but be transformed by the renewing of your mind, that you may prove what is that good and acceptable and perfect will of God."
+  },
+
+  "misunderstanding": "Some believe that if most people accept a behavior, it must be right. Others think following God's standard means condemning everyone who disagrees. Neither approach reflects the full teaching of Scripture. Christians are called to pursue truth while showing love and humility.",
+
+  "reflection": "Am I allowing God's Word to guide my decisions, or am I following others because I want to belong?",
+
+  "closing_thought": "The world may change its standards, but our responsibility is to keep growing in our understanding of God's Word. Stand for truth, walk in love, and allow God to renew your mind.",
+
+  "study_connection": {
+    "enabled": false,
+    "title": "Reset — Faith Above the Standard",
+    "label": "Related LIVE Bible Study",
+    "url": ""
+  },
+
+  "tags": [
+    "Biblical Standards",
+    "Romans 12:2",
+    "Christian Living",
+    "Renewing the Mind",
+    "Faith Foundations"
+  ]
+},
+ {
+  "id": "FF006",
+  "title": "When Faith Becomes Comfortable",
+  "slug": "when-faith-becomes-comfortable",
+  "publish_date": "2026-11-13",
+  "pillar": "Faith Foundations",
+  "category": "Spiritual Growth",
+  "status": "published",
+  "image": "img/blog/uploads/faith_foundation/ff001-trust-bible.jpg",
+  "cover_image": "img/blog/uploads/faith_foundation/faith-foundation-hero.jpg",
+
+  "excerpt": "Can we become so comfortable with Christianity that we stop growing? Discover why Jesus calls His followers to examine their spiritual lives.",
+
+  "question": "Am I growing in my relationship with God, or have I become comfortable with simply being called a Christian?",
+
+  "why_it_matters": "It is possible to attend church, know Bible stories, participate in ministry, and still neglect our personal relationship with God. Familiarity with Christian activities does not automatically mean spiritual growth. Jesus calls believers to examine their hearts and respond to His Word.",
+
+  "truth_simple": "Jesus warned the church in Laodicea about being lukewarm. They believed they were doing well, but they did not recognize their spiritual need. God desires more than religious habits. He calls us to repentance, faithfulness, love, and a growing relationship with Him.",
+
+  "scripture": {
+    "verse_ref": "Revelation 3:19",
+    "verse_text": "As many as I love, I rebuke and chasten. Therefore be zealous and repent."
+  },
+
+  "misunderstanding": "Some people believe that being active in church always means they are spiritually strong. Others think that feeling comfortable or peaceful in their faith is wrong. The issue is not having peace in Christ. The danger comes when we become satisfied with spiritual neglect and no longer respond to God's correction.",
+
+  "reflection": "Have I become more focused on Christian activities than on knowing Christ? What is one area of my spiritual life that needs renewed attention?",
+
+  "closing_thought": "God's correction is not an invitation to despair. It is an invitation to return, grow, and become spiritually awake. Do not settle for knowing about Jesus when He calls you to walk closely with Him.",
+
+  "study_connection": {
+    "enabled": false,
+    "title": "Reset — Faith Above the Standard",
+    "label": "Related LIVE Bible Study",
+    "url": ""
+  },
+
+  "tags": [
+    "Spiritual Growth",
+    "Comfortable Christianity",
+    "Revelation 3",
+    "Repentance",
+    "Faith Foundations"
+  ]
+},
+  {
+  "id": "FF007",
+  "title": "Returning to Our First Love",
+  "slug": "returning-to-our-first-love",
+  "publish_date": "2026-12-11",
+  "pillar": "Faith Foundations",
+  "category": "Spiritual Renewal",
+  "status": "published",
+  "image": "img/blog/uploads/faith_foundation/ff001-trust-bible.jpg",
+  "cover_image": "img/blog/uploads/faith_foundation/faith-foundation-hero.jpg",
+
+  "excerpt": "We can become busy serving God while slowly losing our closeness with Him. Discover Christ's invitation to remember, repent, and return.",
+
+  "question": "Have I become so busy doing things for God that I have neglected my relationship with Him?",
+
+  "why_it_matters": "The church in Ephesus was recognized for its work, perseverance, and rejection of false teaching. Yet Jesus identified something important that was missing: they had left their first love. This reminds us that doing good works and maintaining correct teaching must never replace genuine love for Christ.",
+
+  "truth_simple": "Jesus called the church in Ephesus to remember, repent, and return to its first works. Returning to our first love means examining our hearts, renewing our devotion to Christ, and allowing love for Him to shape our actions toward others.",
+
+  "scripture": {
+    "verse_ref": "Revelation 2:4",
+    "verse_text": "Nevertheless I have this against you, that you have left your first love."
+  },
+
+  "misunderstanding": "Some believe returning to our first love means trying to recreate the emotions we felt when we first became Christians. But spiritual renewal is more than emotion. Jesus calls His followers to remember, repent, and return to faithful living. Love for Christ is expressed through trust, obedience, and love toward others.",
+
+  "reflection": "What has changed in my relationship with Christ? Am I serving Him from love, or simply following a routine? What can I do today to renew my devotion?",
+
+  "closing_thought": "As 2026 comes to an end, remember that spiritual growth is not measured only by how much we accomplish. Christ calls us to remain close to Him. Let us enter a new year with renewed love, deeper faith, and hearts ready to follow His Word.",
+
+  "study_connection": {
+    "enabled": false,
+    "title": "Reset — Faith Above the Standard",
+    "label": "Related LIVE Bible Study",
+    "url": ""
+  },
+
+  "tags": [
+    "First Love",
+    "Revelation 2",
+    "Spiritual Renewal",
+    "Love for Christ",
+    "Faith Foundations"
+  ]
 }
   ]

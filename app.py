@@ -10,10 +10,13 @@ from urllib.parse import quote
 from old_backup.build_whatsapp_message import build_whatsapp_message
 from datetime import datetime, date, timedelta, timezone
 from pathlib import Path
+from bookshop_routes import bookshop
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "your-secret-key"
 csrf = CSRFProtect(app)
+
+app.add_url_rule("/bookshop", endpoint="bookshop", view_func=bookshop)
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -899,6 +902,17 @@ def load_faith_foundations():
     except OSError as e:
         print("Faith Foundations file error:", e)
         return []
+
+
+@app.template_filter("friendly_date")
+def friendly_date(value):
+    if not value:
+        return ""
+
+    try:
+        return datetime.strptime(value, "%Y-%m-%d").strftime("%B %d, %Y")
+    except (ValueError, TypeError):
+        return value
 
 # =========================
 # BLOG ROUTES

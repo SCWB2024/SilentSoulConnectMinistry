@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Bookshop — SCWB Publications{% endblock %}
+{% block body_class %}bookshop-page{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sscm-accessible-pages.css') }}">
+<div class="sscm-pages">
+  <header class="sp-hero">
+    <div class="sp-hero-panel">
+      <img
+  class="sp-bookshop-logo"
+  src="{{ url_for('static', filename='img/bookshop/scwb-publications-logo.png') }}"
+  alt=""
+  width="120"
+  height="120"
+>
+      <h2>SCWB Publications Bookshop</h2>
+      <p>Discover visual books for children and families. Start with Sabrina’s adventure through Barbados.</p>
+
+    </div>
+  </header>
+
+  <section class="sp-wrap sp-section" aria-labelledby="book-catalog">
+    <h2 id="book-catalog" tabindex="-1">Children’s books</h2>
+    {% for book in books %}
+    <article class="sp-card sp-book">
+      {% if book.cover %}
+      <img class="sp-cover" src="{{ url_for('static', filename=book.cover) }}" alt="{{ book.cover_alt }}" width="360" height="360">
+      {% endif %}
+      <div>
+        <h3>{{ book.title }}</h3>
+        <p>{{ book.subtitle }}</p>
+        <p>By {{ book.author }} · Ages {{ book.ages }}</p>
+        <p>{{ book.description }}</p>
+        <div class="sp-actions">
+          {% if book.purchase_url %}
+          <a class="sp-button" href="{{ book.purchase_url }}">View on Amazon<span class="sp-sr"> — {{ book.title }}</span></a>
+          {% endif %}
+          {% if book.sample_url %}
+          <a class="sp-button sp-button-light" href="{{ book.sample_url }}">Preview on Amazon<span class="sp-sr"> — {{ book.title }}</span></a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% else %}
+    <p>Book listings will appear here when they’re ready.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

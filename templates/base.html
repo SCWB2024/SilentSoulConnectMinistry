@@ -2,81 +2,63 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <title>{% block title %}Silent SoulConnect Ministry{% endblock %}</title>
 
-  <title>
-    {% block title %}
-      Silent SoulConnect Ministry
-    {% endblock %}
-  </title>
+  {% set endpoint = request.endpoint %}
 
   {% if request.path.startswith('/admin') %}
-
-    <!-- ADMIN -->
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='css/admin.css') }}?v=31"
     >
-
   {% else %}
-
-    <!-- GLOBAL -->
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='css/style.css') }}?v=32"
     >
-
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='css/theme.css') }}?v=31"
     >
 
-    <!-- FOUNDATION -->
-    {% if request.endpoint == 'foundation' %}
+    {% if endpoint == 'foundation' %}
       <link
         rel="stylesheet"
         href="{{ url_for('static', filename='css/foundation.css') }}?v=1"
       >
     {% endif %}
 
-    <!-- PATH + ANCHOR -->
-    {% if request.endpoint in ['path', 'anchor'] %}
+    {% if endpoint in ['path', 'anchor'] %}
       <link
         rel="stylesheet"
         href="{{ url_for('static', filename='css/path.css') }}?v=1"
       >
     {% endif %}
 
-<!-- TODAY / DEVOTION -->
-{% if request.endpoint in ['today', 'devotion', 'q3_welcome', 'q4_welcome'] %}
-  <link
-    rel="stylesheet"
-    href="{{ url_for('static', filename='css/today.css') }}?v=2"
-  >
-{% endif %}
+    {% if endpoint in ['today', 'devotion', 'q3_welcome', 'q4_welcome'] %}
+      <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/today.css') }}?v=2"
+      >
+    {% endif %}
 
-    <!-- PRAYER -->
-    {% if request.endpoint == 'prayer' %}
+    {% if endpoint == 'prayer' %}
       <link
         rel="stylesheet"
         href="{{ url_for('static', filename='css/prayer.css') }}?v=1"
       >
     {% endif %}
 
-    <!-- DONATE -->
-    {% if request.endpoint == 'donate' %}
+    {% if endpoint == 'donate' %}
       <link
         rel="stylesheet"
         href="{{ url_for('static', filename='css/donate.css') }}?v=1"
       >
     {% endif %}
 
-    <!-- STUDY -->
-    {% if request.endpoint in [
+    {% if endpoint in [
       'study_index',
       'intro_series',
       'study_lesson_1',
@@ -91,57 +73,42 @@
       >
     {% endif %}
 
-    <!-- BLOG -->
-    {% if request.endpoint in [
-      'blog_index',
-      'blog_post',
-      'faith_foundation_post'
-    ] %}
+    {% if endpoint in ['blog_index', 'blog_post', 'faith_foundation_post'] %}
       <link
         rel="stylesheet"
         href="{{ url_for('static', filename='css/blog.css') }}?v=34"
       >
     {% endif %}
 
-    <!-- JOIN -->
-    {% if request.endpoint == 'join' %}
+    {% if endpoint == 'faith_foundation_post' %}
+      <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/faith-foundation-post.css') }}?v=1"
+      >
+    {% endif %}
+
+    {% if endpoint == 'join' %}
       <link
         rel="stylesheet"
         href="{{ url_for('static', filename='css/join.css') }}?v=2"
       >
     {% endif %}
-
-    {% block extra_css %}
-    {% endblock %}
-
   {% endif %}
+
+  {% block extra_css %}{% endblock %}
 </head>
 
 <body class="{% block body_class %}{% endblock %}">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Skip Link -->
-  <a href="#main-content" class="skip-link">
-    Skip to content
-  </a>
-
-  <!-- Navigation -->
   {% include "components/navbar.html" %}
 
-  <!-- Main Content -->
-  <main
-    id="main-content"
-    class="site-main"
-    aria-label="Main content"
-  >
-    {% block content %}
-    {% endblock %}
+  <main id="main-content" class="site-main" tabindex="-1">
+    {% block content %}{% endblock %}
   </main>
 
-  <!-- Footer -->
   {% include "components/footer.html" %}
 
-  {% block extra_js %}
-  {% endblock %}
-
+  {% block extra_js %}{% endblock %}
 </body>
 </html>

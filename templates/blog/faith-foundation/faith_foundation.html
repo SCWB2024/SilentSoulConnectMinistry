@@ -1,88 +1,141 @@
 {% extends "base.html" %}
 
-{% block title %}
-  {{ post.title }} — Faith Foundations
-{% endblock %}
+{% block title %}{{ post.title }} — Faith Foundations{% endblock %}
 
 {% block content %}
 
-<section class="faith-hero">
-  <img
-    src="{{ url_for('static', filename=post.cover_image) }}"
-    alt="Faith Foundations — Bible Truth Made Simple">
-</section>
+<div class="ff-article-page">
 
-<section class="ff-post">
-
-  <div class="ff-post-image">
+  <!-- EXISTING FAITH FOUNDATIONS BANNER -->
+  {% if post.cover_image %}
+  <section class="ff-article-hero">
     <img
-      src="{{ url_for('static', filename=post.image) }}"
-      alt="{{ post.title }}">
-  </div>
+      src="{{ url_for('static', filename=post.cover_image) }}"
+      alt="Faith Foundations — Bible Truth Made Simple"
+    >
+  </section>
+  {% endif %}
 
-  <article class="ff-post-content">
+  <main class="ff-article">
 
-    <div class="ff-meta">
-      <span>🧱 {{ post.pillar or "Faith Foundations" }}</span>
-      <span>{{ post.publish_date }}</span>
-    </div>
+    <!-- ARTICLE INTRODUCTION -->
+    <header class="ff-intro">
 
-    <span class="ff-number">{{ post.id }}</span>
+      <div class="ff-intro-image">
+        {% if post.image %}
+        <img
+          src="{{ url_for('static', filename=post.image) }}"
+          alt="Open Bible illustrating the Faith Foundations teaching"
+          loading="lazy"
+        >
+        {% endif %}
+      </div>
 
-    <h1>{{ post.title }}</h1>
+      <div class="ff-intro-content">
 
-    {% if post.question %}
-      <h3>{{ post.question }}</h3>
-    {% endif %}
+        <div class="ff-meta">
+          <span>📖 {{ post.pillar or "Faith Foundations" }}</span>
 
-    {% if post.why_it_matters %}
-      <p>{{ post.why_it_matters }}</p>
-    {% endif %}
+          {% if post.publish_date %}
+          <time datetime="{{ post.publish_date }}">
+            {{ post.publish_date | replace("-", "/") }}
+          </time>
+          {% endif %}
+        </div>
 
-    {% if post.truth_simple %}
-      <p>{{ post.truth_simple }}</p>
-    {% endif %}
+        <p class="ff-number">LESSON {{ post.id }}</p>
 
-    {% if post.scripture %}
-      <blockquote>
-        “{{ post.scripture.verse_text }}”
-        <br>
-        <strong>{{ post.scripture.verse_ref }}</strong>
-      </blockquote>
-    {% endif %}
+        <h1>{{ post.title }}</h1>
 
-    {% if post.misunderstanding %}
-      <h3>Common Misunderstanding</h3>
-      <p>{{ post.misunderstanding }}</p>
-    {% endif %}
+        {% if post.question %}
+        <div class="ff-main-question">
+          <span aria-hidden="true">❓</span>
+          <p>{{ post.question }}</p>
+        </div>
+        {% endif %}
 
-    {% if post.reflection %}
-      <h3>Simple Reflection</h3>
-      <p>{{ post.reflection }}</p>
-    {% endif %}
+        {% if post.why_it_matters %}
+        <div class="ff-intro-text">
+          <h2>🌿 Why This Matters</h2>
+          <p>{{ post.why_it_matters }}</p>
+        </div>
+        {% endif %}
 
-    {% if post.closing_thought %}
-      <p class="ff-closing">
-        {{ post.closing_thought }}
-      </p>
-    {% endif %}
+      </div>
 
-    {% if post.study_connection and post.study_connection.enabled %}
-      <a
-        href="{{ post.study_connection.url }}"
-        class="ff-study-btn">
+    </header>
+
+    <!-- BIBLE LEARNING -->
+    <section class="ff-learning" aria-label="Bible learning">
+
+      {% if post.scripture %}
+      <div class="ff-scripture-card">
+        <h2>📖 God's Word</h2>
+
+        <blockquote>
+          <p>“{{ post.scripture.verse_text }}”</p>
+          <cite>{{ post.scripture.verse_ref }}</cite>
+        </blockquote>
+      </div>
+      {% endif %}
+
+      {% if post.truth_simple %}
+      <div class="ff-content-card ff-truth">
+        <h2>💡 Bible Truth Made Simple</h2>
+        <p>{{ post.truth_simple }}</p>
+      </div>
+      {% endif %}
+
+      {% if post.misunderstanding %}
+      <div class="ff-content-card ff-misunderstanding">
+        <h2>🔎 Common Misunderstanding</h2>
+        <p>{{ post.misunderstanding }}</p>
+      </div>
+      {% endif %}
+
+    </section>
+
+    <!-- PERSONAL APPLICATION -->
+    <section class="ff-application" aria-label="Personal reflection">
+
+      {% if post.reflection %}
+      <div class="ff-reflection-card">
+        <h2>💭 Think About It</h2>
+        <p>{{ post.reflection }}</p>
+      </div>
+      {% endif %}
+
+      {% if post.closing_thought %}
+      <div class="ff-closing-card">
+        <h2>❤️ Take This With You</h2>
+        <p>{{ post.closing_thought }}</p>
+      </div>
+      {% endif %}
+
+    </section>
+
+    <!-- STUDY CONNECTION -->
+    {% if post.study_connection and post.study_connection.enabled
+          and post.study_connection.url %}
+    <section class="ff-study-section">
+      <h2>⚓ Continue Learning</h2>
+      <p>Explore this subject further through our Bible Study Hub.</p>
+
+      <a href="{{ post.study_connection.url }}" class="ff-study-btn">
         {{ post.study_connection.label or "Read & Study" }} →
       </a>
+    </section>
     {% endif %}
 
-    <div class="ff-back-link">
-      <a href="{{ url_for('blog_index') }}">
+    <!-- RETURN NAVIGATION -->
+    <nav class="ff-navigation" aria-label="Article navigation">
+      <a href="{{ url_for('blog_index') }}" class="ff-back-btn">
         ← Back to Blog
       </a>
-    </div>
+    </nav>
 
-  </article>
+  </main>
 
-</section>
+</div>
 
 {% endblock %}

@@ -1,0 +1,299 @@
+/* =====================================================
+   FAITH FOUNDATIONS — ARTICLE PAGE
+   Silent SoulConnect Ministry
+   ===================================================== */
+
+.ff-article-page {
+  background: #eef5f6;
+  color: #24343d;
+  padding-bottom: 4rem;
+}
+
+/* HERO */
+
+.ff-article-hero {
+  width: 100%;
+  overflow: hidden;
+}
+
+.ff-article-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* MAIN ARTICLE */
+
+.ff-article {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 2rem auto 0;
+  padding: clamp(1.25rem, 4vw, 3rem);
+
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 12px 35px rgba(22, 54, 48, 0.07);
+}
+
+.ff-article p {
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.ff-article h2 {
+  color: #176b58;
+  font-size: clamp(1.2rem, 2.3vw, 1.5rem);
+  margin: 0 0 1rem;
+}
+
+/* INTRODUCTION */
+
+.ff-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+.ff-intro-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.ff-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.ff-meta span,
+.ff-meta time {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+
+  background: #e5f3ee;
+  color: #12634f;
+
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.ff-number {
+  margin: 0 0 0.4rem;
+  color: #667782;
+  font-size: 0.85rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.ff-intro h1 {
+  margin: 0 0 1.5rem;
+  color: #172d39;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  line-height: 1.2;
+}
+
+.ff-main-question {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+
+  padding: 1.2rem;
+  margin-bottom: 1.5rem;
+
+  background: #f0f7f4;
+  border-left: 4px solid #21836b;
+  border-radius: 12px;
+}
+
+.ff-main-question p {
+  margin: 0;
+  font-weight: 700;
+  color: #234b40;
+}
+
+.ff-intro-text p {
+  margin-bottom: 0;
+}
+
+/* LEARNING SECTION */
+
+.ff-learning {
+  display: grid;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.ff-scripture-card {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: #f8f4e9;
+  border: 1px solid #e9dfc5;
+  border-radius: 18px;
+}
+
+.ff-scripture-card blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ff-scripture-card blockquote p {
+  margin: 0 0 1rem;
+  color: #33423b;
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  line-height: 1.8;
+}
+
+.ff-scripture-card cite {
+  color: #176b58;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.ff-content-card {
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border-radius: 18px;
+}
+
+.ff-content-card p {
+  margin-bottom: 0;
+}
+
+.ff-truth {
+  background: #eef7f3;
+  border-left: 5px solid #23866d;
+}
+
+.ff-misunderstanding {
+  background: #fff8ed;
+  border-left: 5px solid #c28c3b;
+}
+
+/* APPLICATION */
+
+.ff-application {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.ff-reflection-card,
+.ff-closing-card {
+  padding: 1.75rem;
+  border-radius: 18px;
+}
+
+.ff-reflection-card {
+  background: #edf3fb;
+  border: 1px solid #d7e4f4;
+}
+
+.ff-closing-card {
+  background: #f9f0f3;
+  border: 1px solid #eedde4;
+}
+
+.ff-reflection-card p,
+.ff-closing-card p {
+  margin-bottom: 0;
+}
+
+/* STUDY CONNECTION */
+
+.ff-study-section {
+  margin: 2.5rem 0;
+  padding: 2rem;
+  text-align: center;
+  background: #f1f8f5;
+  border-radius: 18px;
+}
+
+.ff-study-section p {
+  margin-bottom: 1.5rem;
+}
+
+.ff-study-btn,
+.ff-back-btn {
+  display: inline-block;
+  padding: 0.85rem 1.4rem;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ff-study-btn {
+  background: #176b58;
+  color: #ffffff;
+}
+
+.ff-study-btn:hover {
+  background: #10513f;
+  color: #ffffff;
+}
+
+/* NAVIGATION */
+
+.ff-navigation {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e3e9e7;
+}
+
+.ff-back-btn {
+  background: #e7f1ed;
+  color: #175a4a;
+}
+
+.ff-back-btn:hover {
+  background: #d5e9e0;
+  color: #124737;
+}
+
+.ff-study-btn:focus-visible,
+.ff-back-btn:focus-visible {
+  outline: 3px solid #176b58;
+  outline-offset: 4px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .ff-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .ff-intro-image img {
+    max-height: 350px;
+  }
+
+  .ff-application {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .ff-article {
+    width: calc(100% - 1rem);
+    margin-top: 1rem;
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+
+  .ff-intro {
+    gap: 1.5rem;
+  }
+
+  .ff-scripture-card,
+  .ff-content-card,
+  .ff-reflection-card,
+  .ff-closing-card {
+    padding: 1.25rem;
+  }
+}
